@@ -112,7 +112,7 @@
     el.className = 'lb-cloud-sweep';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = `
-      <video src="assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+      <video src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
       <div class="lb-cloud-sweep-label">
         <div>
           <small id="lb-sweep-kicker">MOONRISE AT LE BAY</small>
