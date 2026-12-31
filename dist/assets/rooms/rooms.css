@@ -1581,6 +1581,10 @@ body.rm-project-open .rooms-caption-dock .rooms-cta-btn {
     background: #fff;
   }
 
+  #rm-thumbs {
+    display: none !important;
+  }
+
   body.rm-project-open #rooms-stage,
   body.rm-project-open .lantern-ambient-wash,
   body.rm-project-open .rooms-bamboo-stage {
