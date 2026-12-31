@@ -1,3 +1,6 @@
+---
+import AboutHorizontalCanvas from '../components/AboutHorizontalCanvas.astro';
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +8,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06265c" />
   <title>About Le Bay Beach Resort</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Inter:wght@400;500&family=Manrope:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/theme/night-theme.css" />
   <link rel="stylesheet" href="/assets/theme/interactions.css" />
   <link rel="stylesheet" href="/assets/vendor/lenis.css" />
@@ -1427,6 +1434,11 @@
         margin-left: 0;
       }
 
+      .bamboo-stage.is-hidden-mobile {
+        opacity: 0;
+        visibility: hidden;
+      }
+
       .bamboo-side {
         width: clamp(165px, 44vw, 230px);
         bottom: -14px;
@@ -1648,7 +1660,8 @@
       <a href="#about">ABOUT</a>
       <a href="#vision">VISION</a>
       <a href="#mission">MISSION</a>
-      <a href="/experiences" data-cloud-link aria-label="Pool and Playing Area">
+      <a href="/why-choose/" data-cloud-link data-cloud-title="Why Le Bay" aria-label="Why Le Bay">WHY LE BAY</a>
+      <a href="/experiences/" data-cloud-link data-cloud-title="Pool & Play" aria-label="Pool and Playing Area">
         <span class="return-full" aria-hidden="true">POOL &amp; PLAY</span>
         <span class="return-compact" aria-hidden="true">POOL</span>
       </a>
@@ -1797,13 +1810,15 @@
     </section>
   </main>
 
+  <AboutHorizontalCanvas />
+
   <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
-    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
+    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
     <div class="cloud-transition-label">
       <div>
         <small>NEXT CHAPTER</small>
-        <span>Pool &amp; Play</span>
+        <span id="transition-title">Pool &amp; Play</span>
       </div>
     </div>
   </div>
@@ -1865,9 +1880,35 @@
     prefersReducedMotion.addEventListener('change', syncBambooPlayback);
     syncBambooPlayback();
 
+    // On mobile, clear the fixed bamboo framing from the horizontal scroll onward
+    const bambooStage = document.querySelector('.bamboo-stage');
+    const horizontalStage = document.querySelector('.hcanvas');
+    const mobileBambooQuery = window.matchMedia('(max-width: 720px)');
+    let bambooScrollRaf = 0;
+
+    function syncMobileBamboo() {
+      bambooScrollRaf = 0;
+      if (!bambooStage || !horizontalStage) return;
+      const hide = mobileBambooQuery.matches &&
+        horizontalStage.getBoundingClientRect().top <= window.innerHeight;
+      bambooStage.classList.toggle('is-hidden-mobile', hide);
+    }
+
+    function requestMobileBambooSync() {
+      if (!bambooScrollRaf) bambooScrollRaf = requestAnimationFrame(syncMobileBamboo);
+    }
+
+    window.addEventListener('scroll', requestMobileBambooSync, { passive: true });
+    window.addEventListener('resize', requestMobileBambooSync, { passive: true });
+    if (mobileBambooQuery.addEventListener) {
+      mobileBambooQuery.addEventListener('change', requestMobileBambooSync);
+    }
+    syncMobileBamboo();
+
     // Smooth drifting-clouds transition into Pool & Playing Area page
     const cloudOverlay = document.getElementById('cloud-transition');
     const cloudVideos = Array.from(cloudOverlay.querySelectorAll('video'));
+    const transitionTitle = document.getElementById('transition-title');
     document.querySelectorAll('[data-cloud-link]').forEach(link => {
       link.addEventListener('click', event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -1877,6 +1918,7 @@
           window.location.assign(destination);
           return;
         }
+        transitionTitle.textContent = event.currentTarget.dataset.cloudTitle || 'Pool & Play';
         cloudVideos.forEach((v, i) => {
           if (i === 1 && v.readyState >= 1) v.currentTime = 8.5;
           v.play().catch(() => {});

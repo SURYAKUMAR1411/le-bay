@@ -1,6 +1,23 @@
 (() => {
   'use strict';
 
+  /* ── Early lazy-video guard ───────────────────────────────────────────────
+     Runs synchronously in <head> before any inline page script can call play()
+     on an offscreen decorative video. Videos marked data-lazy-video stay silent
+     (no network fetch) until motion-engine.js observes them near the viewport.
+  ──────────────────────────────────────────────────────────────────────── */
+  if (!window.__lbLazyVideoGuard) {
+    window.__lbLazyVideoGuard = true;
+    const nativePlay = HTMLMediaElement.prototype.play;
+    window.__lbNativeMediaPlay = nativePlay;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.dataset && this.dataset.lazyVideo !== undefined && this.dataset.lazyReady !== '1') {
+        return Promise.resolve();
+      }
+      return nativePlay.apply(this, arguments);
+    };
+  }
+
   const STORAGE_KEY = 'lebay-theme';
   const root = document.documentElement;
   const inIframe = window.self !== window.top;

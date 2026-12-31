@@ -24,6 +24,16 @@
 
   const q = (sel, root = document) => root.querySelector(sel);
   const qa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  // Accept a selector string, a single Element, an array, or a NodeList so callers
+  // can pass q(...) results without throwing a querySelectorAll SyntaxError.
+  const toEls = input => {
+    if (!input) return [];
+    if (typeof input === 'string') return qa(input);
+    if (Array.isArray(input)) return input.flatMap(toEls);
+    if (input.nodeType === 1) return [input];
+    if (typeof input.length === 'number') return Array.from(input).flatMap(toEls);
+    return [];
+  };
   const docEl = document.documentElement;
 
   /* ── Helpers ─────────────────────────────────────────────────────────── */
@@ -39,7 +49,7 @@
     start = 'top 88%',
     delay = 0
   } = {}) {
-    const els = Array.isArray(elements) ? elements : qa(elements);
+    const els = toEls(elements);
     if (!els.length || !trigger) return null;
     return gsap.fromTo(
       els,
@@ -65,7 +75,7 @@
   }
 
   function maskRise(elements, trigger, { start = 'top 88%', duration = 1.05, delay = 0 } = {}) {
-    const els = Array.isArray(elements) ? elements : qa(elements);
+    const els = toEls(elements);
     if (!els.length || !trigger) return null;
     return gsap.fromTo(
       els,
@@ -98,7 +108,7 @@
   }
 
   function drawRule(elements, trigger, { start = 'top 88%' } = {}) {
-    const els = Array.isArray(elements) ? elements : qa(elements);
+    const els = toEls(elements);
     if (!els.length || !trigger) return null;
     return gsap.fromTo(
       els,

@@ -2,7 +2,7 @@
   'use strict';
 
   /* ── Le Bay Beach Resort — All 5 Real Room Categories ── */
-  const OWNER_WHATSAPP_NUMBER = '916379730950'; // Official Le Bay WhatsApp enquiry number.
+  const OWNER_WHATSAPP_NUMBER = '917397773705'; // Official Le Bay WhatsApp enquiry number.
 
   const ROOMS = [
     {

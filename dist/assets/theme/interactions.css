@@ -91,6 +91,58 @@ html[data-theme="night"] .lb-progress-bar {
   background: linear-gradient(90deg, #8a6d3b, #d7bd8e, #ffe7b3);
 }
 
+/* ── FLOATING ONE-CLICK WHATSAPP BOOKING ───────────────── */
+.lb-whatsapp-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 9700;
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid rgba(6, 38, 92, 0.16);
+  border-radius: 999px;
+  background: rgba(246, 243, 236, 0.78);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(4, 18, 39, 0.16), 0 0 0 3px rgba(246, 243, 236, 0.18);
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: transform 260ms cubic-bezier(.19, 1, .22, 1), box-shadow 260ms ease, background-color 220ms ease;
+}
+
+.lb-whatsapp-fab svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.lb-whatsapp-fab:hover,
+.lb-whatsapp-fab:focus-visible {
+  transform: translate3d(0, -3px, 0);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 32px rgba(4, 18, 39, 0.22), 0 0 0 4px rgba(246, 243, 236, 0.24);
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .lb-whatsapp-fab {
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    padding: 0;
+  }
+  .lb-whatsapp-fab svg {
+    width: 34px;
+    height: 34px;
+  }
+  body.lb-floatbar-visible .lb-whatsapp-fab {
+    bottom: 78px;
+  }
+}
+
 /* ── 3. BUTTON PRESS & TACTILE FEEDBACK ────────────────── */
 .gate-actions a,
 .rooms-cta-btn,

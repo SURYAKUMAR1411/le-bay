@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#06265c" />
 <title>Room Amenities — Le Bay Beach Resort</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/theme/night-theme.css" />
 <link rel="stylesheet" href="/assets/theme/interactions.css" />
 <link rel="stylesheet" href="/assets/vendor/lenis.css" />
@@ -295,11 +296,13 @@
   }
 
   .amen-card-icon {
+    position: relative;
     width: 82px;
     height: 82px;
     border-radius: 50%;
     display: grid;
     place-items: center;
+    overflow: hidden;
     background: rgba(246, 243, 236, 0.14);
     border: 1px solid rgba(215, 189, 142, 0.38);
   }
@@ -315,6 +318,15 @@
     stroke-width: 3.4;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .amen-card-icon img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
   }
 
   .amen-card-title {
@@ -499,7 +511,7 @@
         <p class="amen-active-note" id="amen-active-note">Stay cool and comfortable with air-conditioned rooms.</p>
       </div>
       <div class="amen-actions">
-        <a class="amen-pill-btn" id="amen-enquire-btn" style="text-decoration:none" href="https://wa.me/916379730950?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20Air%20Conditioning." target="_blank" rel="noopener">ENQUIRE &rarr;</a>
+        <a class="amen-pill-btn" id="amen-enquire-btn" style="text-decoration:none" href="https://wa.me/917397773705?text=Hello%20Le%20Bay%20Beach%20Resort%2C%20I%20would%20like%20to%20enquire%20about%20Air%20Conditioning." target="_blank" rel="noopener">ENQUIRE &rarr;</a>
       </div>
     </footer>
   </main>
@@ -531,15 +543,15 @@
   ];
 
   const ALL_ITEMS = [
-    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false },
-    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true  },
-    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false },
-    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false },
-    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false },
-    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true  },
-    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false },
-    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary shampoo available for your grooming needs.',                   bg: '#5b3430', ink: '#f6f3ec', light: false },
-    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true  }
+    { id: 0, title: 'Air Conditioning', sub: 'Cool comfort',        cat: 'Comfort',    note: 'Stay cool and comfortable with air-conditioned rooms.',                      bg: '#06265c', ink: '#f6f3ec', light: false, image: '/assets/air-conditioner.jpg' },
+    { id: 1, title: 'TV',               sub: 'In-room television',  cat: 'Comfort',    note: 'Enjoy your favourite shows and movies with in-room television.',             bg: '#f6f3ec', ink: '#06265c', light: true,  image: '/assets/tv.jpg' },
+    { id: 2, title: 'Wi-Fi',            sub: 'High-speed internet', cat: 'Comfort',    note: 'High-speed internet access to keep you connected throughout your stay.',     bg: '#144b68', ink: '#f6f3ec', light: false, image: '/assets/wifi.jpg' },
+    { id: 3, title: 'Private Bathroom', sub: 'In every room',       cat: 'Bathroom',   note: 'Each room comes with a private bathroom for your convenience and privacy.',  bg: '#8a6d3b', ink: '#f6f3ec', light: false, image: '/assets/washroom.jpg' },
+    { id: 4, title: 'Shower',           sub: 'Refresh yourself',    cat: 'Bathroom',   note: 'Refresh yourself with a well-maintained shower facility.',                   bg: '#1b3152', ink: '#f6f3ec', light: false, image: '/assets/shower.jpg' },
+    { id: 5, title: 'Hot Water',        sub: 'Comfortable bathing', cat: 'Bathroom',   note: 'Access to hot water for a comfortable bathing experience.',                  bg: '#e9edf3', ink: '#06265c', light: true,  image: '/assets/hot%20water.webp' },
+    { id: 6, title: 'Soap',             sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary soap provided for your personal hygiene.',                     bg: '#041a3c', ink: '#d7bd8e', light: false, image: '/assets/soap.jpg' },
+    { id: 7, title: 'Shampoo',          sub: 'Complimentary',       cat: 'Toiletries', note: 'Complimentary shampoo available for your grooming needs.',                   bg: '#5b3430', ink: '#f6f3ec', light: false, image: '/assets/shampoo.jpg' },
+    { id: 8, title: 'Dental Kit',       sub: 'For your convenience',cat: 'Toiletries', note: 'A dental kit is provided for your convenience.',                             bg: '#f1eadb', ink: '#06265c', light: true,  image: '/assets/toothbrush.jpg' }
   ];
 
   const viewport = document.getElementById('ring-viewport');
@@ -591,7 +603,9 @@
           <span>${it.cat.toUpperCase()}</span>
         </div>
         <div class="amen-card-icon">
-          <svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[it.id]}</svg>
+          ${it.image
+            ? `<img src="${it.image}" alt="${it.title}" loading="lazy" decoding="async" />`
+            : `<svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[it.id]}</svg>`}
         </div>
         <div>
           <h2 class="amen-card-title">${it.title}</h2>
@@ -632,7 +646,7 @@
       nameEl.textContent = it.title;
       noteEl.textContent = it.note;
       if (enquireBtn) {
-        enquireBtn.href = 'https://wa.me/916379730950?text=' + encodeURIComponent(`Hello Le Bay Beach Resort, I would like to enquire about ${it.title}.`);
+        enquireBtn.href = 'https://wa.me/917397773705?text=' + encodeURIComponent(`Hello Le Bay Beach Resort, I would like to enquire about ${it.title}.`);
       }
     }
   }

@@ -239,7 +239,7 @@
     syncAddButtons();
     if (!enquiry.size) {
       drawerItems.innerHTML = '<p class="fac-drawer-empty">No facilities selected yet.<br>Flip any card to add it.</p>';
-      drawerWa.href = 'https://wa.me/916379730950?text=' + encodeURIComponent('Hello Le Bay Beach Resort, I would like to know more about your facilities.');
+      drawerWa.href = 'https://wa.me/917397773705?text=' + encodeURIComponent('Hello Le Bay Beach Resort, I would like to know more about your facilities.');
       return;
     }
     drawerItems.innerHTML = Array.from(enquiry.values()).map(f => `
@@ -253,7 +253,7 @@
       </div>
     `).join('');
     const list = Array.from(enquiry.values()).map(f => `• ${f.title}`).join('\n');
-    drawerWa.href = 'https://wa.me/916379730950?text=' + encodeURIComponent(`Hello Le Bay Beach Resort,\nI am interested in these facilities:\n${list}`);
+    drawerWa.href = 'https://wa.me/917397773705?text=' + encodeURIComponent(`Hello Le Bay Beach Resort,\nI am interested in these facilities:\n${list}`);
   }
 
   drawerItems.addEventListener('click', e => {

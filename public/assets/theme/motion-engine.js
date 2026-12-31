@@ -20,13 +20,13 @@
   /* ── 1. Lenis Smooth Scrolling (top-level pages only, respects reduced-motion) ── */
   if (hasLenis && !inIframe && !reduced) {
     lenis = new window.Lenis({
-      duration: 1.12,
+      duration: 1.28,
       easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.15,
+      wheelMultiplier: 0.82,
+      touchMultiplier: 1,
       syncTouch: false, // keep native buttery momentum on touch devices
       autoResize: true,
       prevent: node => {
@@ -62,7 +62,7 @@
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: 0, duration: 1.25 });
+      lenis.scrollTo(target, { offset: 0, duration: 1.35 });
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', hash);
       }
@@ -221,9 +221,11 @@
     v.setAttribute('muted', '');
     v.playsInline = true;
     v.setAttribute('playsinline', '');
-    if (v.getAttribute('preload') !== 'auto') {
-      v.preload = 'auto';
-      v.setAttribute('preload', 'auto');
+    // Keep playback smooth without forcing every decorative/background video to
+    // download in full on page load (which hurts first-load speed).
+    if (!v.getAttribute('preload')) {
+      v.preload = 'metadata';
+      v.setAttribute('preload', 'metadata');
     }
     v.addEventListener('volumechange', () => {
       if (!v.muted || v.volume !== 0) {
@@ -250,9 +252,51 @@
   }
   initSilentVideoGuard();
 
+  /* ── 5. Just-in-time decorative video loading ─────────────────────────────
+     Offscreen ambient videos marked data-lazy-video never fetch until the user
+     approaches them, cutting initial page weight by many megabytes while keeping
+     playback seamless when scrolled into view.
+  ──────────────────────────────────────────────────────────────────────── */
+  function initLazyVideos() {
+    const vids = Array.from(document.querySelectorAll('video[data-lazy-video]'));
+    if (!vids.length) return;
+    const nativePlay = window.__lbNativeMediaPlay || HTMLMediaElement.prototype.play;
+    const activate = v => {
+      if (v.dataset.lazyReady === '1') return;
+      v.dataset.lazyReady = '1';
+      v.preload = 'auto';
+      if (!reduced) nativePlay.call(v).catch(() => {});
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      vids.forEach(activate);
+      return;
+    }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const v = entry.target;
+        if (entry.isIntersecting) {
+          activate(v);
+        } else if (v.dataset.lazyReady === '1' && !v.paused && v.dataset.lazyKeepPlaying !== '1') {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '600px 0px', threshold: 0 });
+
+    vids.forEach(v => {
+      v.preload = 'none';
+      io.observe(v);
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMicroTransitions, { once: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      initMicroTransitions();
+      initLazyVideos();
+    }, { once: true });
   } else {
     initMicroTransitions();
+    initLazyVideos();
   }
 })();

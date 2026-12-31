@@ -945,7 +945,9 @@
     const gustProxies = [];
 
     videos.forEach((video, idx) => {
-      video.preload = 'auto';
+      if (video.dataset.lazyVideo === undefined && !video.getAttribute('preload')) {
+        video.preload = 'metadata';
+      }
       const wrapper = video.parentElement;
       const isRight = Boolean(
         wrapper && (
@@ -1015,8 +1017,12 @@
 
       if (!reduced) {
         video.playbackRate = baseRate;
-        video.play().catch(() => {});
-        swayTl.resume();
+        if (video.dataset.lazyVideo !== undefined) {
+          video.addEventListener('playing', () => swayTl.resume(), { once: true });
+        } else {
+          video.play().catch(() => {});
+          swayTl.resume();
+        }
       } else {
         swayTl.pause();
       }

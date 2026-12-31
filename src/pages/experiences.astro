@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06265c" />
   <title>Pool &amp; Playing Zone — Le Bay Beach Resort</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/theme/night-theme.css" />
   <link rel="stylesheet" href="/assets/theme/interactions.css" />
   <link rel="stylesheet" href="/assets/vendor/lenis.css" />
@@ -385,6 +386,12 @@
       pointer-events: none;
       z-index: 1;
       filter: brightness(1.08);
+      -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 38%, #000 42%, rgba(0, 0, 0, 0.82) 58%, rgba(0, 0, 0, 0.28) 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 74% at 50% 38%, #000 42%, rgba(0, 0, 0, 0.82) 58%, rgba(0, 0, 0, 0.28) 78%, transparent 100%);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
     }
     .exp-hero::after {
       position: absolute;
@@ -1005,8 +1012,8 @@
 
   <!-- Outgoing cloud transition -->
   <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
-    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
+    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
     <div class="cloud-transition-label">
       <div>
         <small>RETURNING</small>
@@ -1039,7 +1046,8 @@
         <span class="return-full" aria-hidden="true">&larr; GATE</span>
         <span class="return-compact" aria-hidden="true">&larr;</span>
       </a>
-      <a href="/about" data-cloud-link data-cloud-title="About Us">ABOUT</a>
+      <a href="/about/" data-cloud-link data-cloud-title="About Us">ABOUT</a>
+      <a href="/why-choose/" data-cloud-link data-cloud-title="Why Le Bay">WHY LE BAY</a>
       <a href="#pool">POOL</a>
       <a href="#play">PLAY</a>
       <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause ambient motion" data-paused="false">
@@ -1133,7 +1141,7 @@
         </div>
 
         <div class="mood-stage scroll-reveal" id="pool-stage">
-          <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="/assets/experiences/pool/pool-video.mp4" poster="/assets/experiences/pool/pool-2.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+          <video class="stage-media is-active" id="pool-video-el" data-stage-item="video" src="/assets/experiences/pool/pool-video.mp4" poster="/assets/experiences/pool/pool-2.jpg" data-lazy-video muted loop playsinline controls preload="none"></video>
           <img class="stage-media" data-stage-item="night" src="/assets/experiences/pool/pool-2.jpg" alt="Night view of the glowing blue Le Bay tiled swimming pool" />
           <img class="stage-media" data-stage-item="waterfall" src="/assets/experiences/pool/pool-1.jpg" alt="Illuminated stone waterfall flowing into the pool at night" />
           <img class="stage-media" data-stage-item="day" src="/assets/experiences/pool/pool-3.jpg" alt="Sunlit daytime view of the Le Bay swimming pool lined with bamboo" />
@@ -1191,7 +1199,7 @@
 
       <!-- Real Playing Zone Video Tour -->
       <div class="play-video-card scroll-reveal">
-        <video src="/assets/experiences/play/play-video.mp4" poster="/assets/experiences/play/play-3.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+        <video src="/assets/experiences/play/play-video.mp4" poster="/assets/experiences/play/play-3.jpg" data-lazy-video muted loop playsinline controls preload="none"></video>
         <div class="video-meta-bar">
           <strong>Playing Zone Walkthrough</strong>
           <span>BILLIARDS &middot; FOOSBALL &middot; CARROM &middot; LANTERN PAVILION</span>
@@ -1323,7 +1331,7 @@
 
     <!-- Closing Cloud Horizon -->
     <section class="closing-horizon" aria-labelledby="closing-title">
-      <video class="closing-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video class="closing-clouds ambient-media" src="/assets/clouds/drifting-clouds.webm" data-lazy-video muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="closing-inner scroll-reveal">
         <p class="section-kicker">LE BAY BEACH RESORT</p>
         <h2 id="closing-title">See You by the Bay</h2>
@@ -1338,7 +1346,7 @@
   <!-- Full-screen photo lightbox -->
   <dialog class="lightbox" id="lightbox" data-lenis-prevent aria-label="Image preview">
     <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="" />
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
       <div class="lightbox-bar">
         <div class="lightbox-caption">
           <strong id="lightbox-title"></strong>
@@ -1439,7 +1447,12 @@
     document.querySelectorAll('[data-jump-stage]').forEach(btn => {
       btn.addEventListener('click', () => {
         selectPoolStage(btn.dataset.jumpStage);
-        document.getElementById('pool-stage').scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        const stage = document.getElementById('pool-stage');
+        if (window.LeBayMotion && window.LeBayMotion.scrollTo) {
+          window.LeBayMotion.scrollTo(stage, { offset: -40, duration: 1.2 });
+        } else {
+          stage.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        }
       });
     });
 

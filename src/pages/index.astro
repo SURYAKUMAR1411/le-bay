@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Le Bay Beach Resort</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/rooms/rooms.css" />
   <link rel="stylesheet" href="/assets/facilities/facilities.css" />
   <link rel="stylesheet" href="/assets/theme/night-theme.css" />
@@ -403,8 +404,7 @@
     #sunrise-track {
       height: 800vh;
       height: 800svh;
-      opacity: 0;
-      transition: opacity 900ms cubic-bezier(.22, 1, .36, 1);
+      opacity: 1;
     }
 
     #sunrise-track.is-visible {
@@ -956,20 +956,20 @@
         </svg>
       </div>
       <canvas id="gate-canvas" aria-label="Resort gate opening onto a tree-lined path"></canvas>
-      <img id="gate-still" src="/assets/gate/front.jpg" alt="Resort entrance" />
-      <img id="gate-still-night" src="/assets/night/gate-front.jpg" alt="" aria-hidden="true" style="display:none" />
-      <img id="gate-lit-night" src="/assets/night/gate-lit.jpg" alt="" aria-hidden="true" style="display:none" />
-      <img id="gate-door-night" src="/assets/night/gate-doors.jpg" alt="" aria-hidden="true" style="display:none" />
+      <img id="gate-still" src="/assets/gate/front.jpg" alt="Resort entrance" decoding="async" />
+      <img id="gate-still-night" src="/assets/night/gate-front.jpg" alt="" aria-hidden="true" decoding="async" style="display:none" />
+      <img id="gate-lit-night" src="/assets/night/gate-lit.jpg" alt="" aria-hidden="true" decoding="async" style="display:none" />
+      <img id="gate-door-night" src="/assets/night/gate-doors.jpg" alt="" aria-hidden="true" decoding="async" style="display:none" />
       <img id="gate-door-texture" src="/assets/gate/doors.jpg" alt="" aria-hidden="true" />
       <h1 id="gate-title">
         <span>Le Bay</span>
         <small>BEACH RESORT</small>
         <div class="gate-actions">
-          <a id="about-link" href="/about">ABOUT US</a>
+          <a id="about-link" href="/about/">ABOUT US</a>
           <a id="rooms-link" href="#rooms-section">ROOMS &darr;</a>
           <a id="facilities-link" href="#facilities-section">FACILITIES</a>
-          <a id="why-link" href="/why-choose">WHY LE BAY</a>
-          <a id="experiences-link" class="gate-cta-primary" href="/experiences">POOL &amp; PLAY</a>
+          <a id="why-link" href="/why-choose/">WHY LE BAY</a>
+          <a id="experiences-link" class="gate-cta-primary" href="/experiences/">POOL &amp; PLAY</a>
         </div>
       </h1>
       <div id="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -985,7 +985,7 @@
   ═══════════════════════════════════════════════════════ -->
   <section id="rooms-section" data-theme="light" aria-label="Room Types and Descriptions">
     <!-- Atmospheric misty transition band with rising bamboo & silk glow -->
-    <div aria-hidden="true">
+    <div class="rooms-bridge" aria-hidden="true">
       <div class="rooms-bridge-glow"></div>
       <div class="rooms-bridge-copy">
         <span class="rooms-bridge-line"></span>
@@ -1015,7 +1015,7 @@
         <span class="lantern-cord" aria-hidden="true"></span>
         <span class="lantern-body-wrap">
           <span class="lantern-halo" aria-hidden="true"></span>
-          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" loading="lazy" decoding="async" />
           <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </span>
       </button>
@@ -1024,7 +1024,7 @@
         <span class="lantern-cord" aria-hidden="true"></span>
         <span class="lantern-body-wrap">
           <span class="lantern-halo" aria-hidden="true"></span>
-          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+          <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" loading="lazy" decoding="async" />
           <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </span>
         <span class="lantern-hint" aria-hidden="true">TAP TO GLOW</span>
@@ -1085,7 +1085,7 @@
           <span class="lantern-cord" aria-hidden="true"></span>
           <span class="lantern-body-wrap">
             <span class="lantern-halo" aria-hidden="true"></span>
-            <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+            <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" loading="lazy" decoding="async" />
             <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </span>
         </button>
@@ -1224,7 +1224,7 @@
       <span class="lantern-cord" aria-hidden="true"></span>
       <span class="lantern-body-wrap">
         <span class="lantern-halo" aria-hidden="true"></span>
-        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" loading="lazy" decoding="async" />
         <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </span>
     </button>
@@ -1232,7 +1232,7 @@
       <span class="lantern-cord" aria-hidden="true"></span>
       <span class="lantern-body-wrap">
         <span class="lantern-halo" aria-hidden="true"></span>
-        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" />
+        <img class="lantern-img" src="/assets/rooms/chinese-lantern.png" alt="" loading="lazy" decoding="async" />
         <span class="lantern-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </span>
     </button>
@@ -1280,7 +1280,7 @@
     </div>
     <div class="fac-drawer-items" id="fac-drawer-items" data-lenis-prevent></div>
     <div class="fac-drawer-foot">
-      <a class="fac-drawer-cta" id="fac-drawer-wa" href="https://wa.me/916379730950" target="_blank" rel="noopener">SEND ON WHATSAPP &rarr;</a>
+      <a class="fac-drawer-cta" id="fac-drawer-wa" href="https://wa.me/917397773705" target="_blank" rel="noopener">SEND ON WHATSAPP &rarr;</a>
       <a class="fac-drawer-cta fac-drawer-cta--alt" href="tel:+916379730950">CALL 6379730950</a>
     </div>
   </aside>
@@ -1313,7 +1313,7 @@
       </div>
       <div class="resort-info-item">
         <small>RESERVATIONS</small>
-        <p>WhatsApp Enquiry: 6379730950<br />Alt: 7397773705 &middot; 7397773435<br />Email: levillamd@gmail.com</p>
+        <p>WhatsApp Enquiry: 7397773705<br />Alt: 7397773435<br />Email: levillamd@gmail.com</p>
       </div>
       <div class="resort-info-item">
         <small>CHECK-IN &amp; OUT</small>
@@ -1410,8 +1410,8 @@
 
   <div id="page-transition" aria-hidden="true"></div>
   <div class="cloud-transition" id="cloud-transition" aria-hidden="true">
-    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
-    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="auto"></video>
+    <video class="cloud-back" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
+    <video class="cloud-front" src="/assets/clouds/drifting-clouds.webm" muted loop playsinline preload="none"></video>
     <div class="cloud-transition-label">
       <div>
         <small>ENTERING THE GROUNDS</small>
@@ -1775,14 +1775,22 @@
     }
 
     const roomsSectionEl = document.getElementById('rooms-section');
+
+    // The sunrise/gate cinematic is driven by native scroll progress.
+    let scrollTarget = 0;
+
+    /* ── Gate scroll effect: snap one viewport per wheel notch ──
+       Dramatic homepage scroll that steps through the sunrise → gate → rooms
+       sequence. Intentional: trades pure smoothness for the cinematic "gate"
+       reveal the user wants restored. */
     const homeWheelGesture = { startY: 0, accumulated: 0, lastAt: 0, consumed: false };
 
-    function scrollHomeByOneAndQuarterViewportHeights(direction) {
-      const target = Math.max(0, window.scrollY + direction * window.innerHeight * 1.25);
+    function scrollHomeByOneViewport(direction) {
+      const target = Math.max(0, window.scrollY + direction * window.innerHeight);
       if (window.lebayLenis && !reducedMotion) {
-        window.lebayLenis.scrollTo(target, { duration: 0.65 });
+        window.lebayLenis.scrollTo(target, { duration: 0.9 });
       } else {
-        window.scrollTo({ top: target, behavior: reducedMotion ? 'auto' : 'smooth' });
+        window.scrollTo({ top: target, behavior: 'smooth' });
       }
     }
 
@@ -1799,7 +1807,7 @@
       const direction = Math.sign(delta);
 
       if (event.deltaMode === 1 || Math.abs(delta) >= 40) {
-        scrollHomeByOneAndQuarterViewportHeights(direction);
+        scrollHomeByOneViewport(direction);
         homeWheelGesture.lastAt = performance.now();
         homeWheelGesture.consumed = true;
         return;
@@ -1815,10 +1823,10 @@
       if (homeWheelGesture.consumed) return;
 
       homeWheelGesture.accumulated += delta;
-      if (Math.abs(homeWheelGesture.accumulated) >= window.innerHeight * 1.25) {
-        const target = Math.max(0, homeWheelGesture.startY + Math.sign(homeWheelGesture.accumulated) * window.innerHeight * 1.25);
+      if (Math.abs(homeWheelGesture.accumulated) >= window.innerHeight * 1.35) {
+        const target = Math.max(0, homeWheelGesture.startY + Math.sign(homeWheelGesture.accumulated) * window.innerHeight);
         if (window.lebayLenis && !reducedMotion) {
-          window.lebayLenis.scrollTo(target, { duration: 0.65 });
+          window.lebayLenis.scrollTo(target, { duration: 1.0 });
         } else {
           window.scrollTo({ top: target, behavior: 'smooth' });
         }
@@ -1826,7 +1834,6 @@
       }
     }, { capture: true, passive: false });
 
-    let scrollTarget = 0;
     let smoothScrollProgress = 0;
     let lastHeroFrame = null;
 
@@ -1939,16 +1946,38 @@
       Array.from(logo.querySelectorAll('img'), image => image.decode())
     ).then(beginIntroduction);
     startGateAnimation().catch(showGateFallback);
-    document.getElementById('about-link').addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const destination = event.currentTarget.href;
-      document.getElementById('page-transition').classList.add('is-active');
-      window.setTimeout(
-        () => window.location.assign(destination),
-        reducedMotion ? 0 : 850
-      );
-    });
+    const pageTransition = document.getElementById('page-transition');
+    function configurePageLink(link) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = event.currentTarget.href;
+        pageTransition.classList.add('is-active');
+        window.setTimeout(
+          () => window.location.assign(destination),
+          reducedMotion ? 0 : 850
+        );
+      });
+    }
+    configurePageLink(document.getElementById('about-link'));
+    configurePageLink(document.getElementById('why-link'));
+    function configureSectionLink(link) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const hash = event.currentTarget.getAttribute('href');
+        const target = document.querySelector(hash);
+        if (!target) return;
+        if (window.lebayLenis && !reducedMotion) {
+          window.lebayLenis.scrollTo(target, { offset: 0, duration: 1.35 });
+        } else {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+        history.replaceState(null, '', hash);
+      });
+    }
+    configureSectionLink(document.getElementById('rooms-link'));
+    configureSectionLink(document.getElementById('facilities-link'));
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     window.addEventListener('resize', () => {
       fitScene();
@@ -2037,7 +2066,8 @@
       window.addEventListener('pagehide', () => audio.pause());
       window.addEventListener('pageshow', tryStart);
 
-      audio.load();
+      // Start only when autoplay is allowed or the visitor interacts; preload="none"
+      // keeps the 1.8MB ambient track off the critical load path.
       tryStart();
     })();
 
